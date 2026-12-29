@@ -1,0 +1,10 @@
+{
+  "train_rows": 20,
+  "test_rows": 5,
+  "slope": 5.0,
+  "intercept": 40.0,
+  "input_hours": 6.0,
+  "predicted_score": 70.0,
+  "baseline_mae": 11.3,
+  "mae": 3.0
+}

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python + AI 기초 실습 | 공부 시간과 시험 점수</title>
+<style>
+:root{--ink:#132c43;--muted:#4c6173;--line:#d9e2e8;--bg:#f3f7f9;--blue:#204fbb;--teal:#006d63;--orange:#a44410;--code:#132a3e}
+*{box-sizing:border-box}html{scroll-padding-top:4.6rem}body{margin:0;font:16px/1.74 "Pretendard","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:white;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--blue);text-underline-offset:4px}button,input,summary{cursor:pointer}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d47916;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.32;letter-spacing:-.046em}h1{font-size:clamp(35px,4vw,52px);font-weight:850;letter-spacing:-.055em}h1 span{color:var(--blue)}h2{font-size:clamp(23px,3vw,31px)}h3{font-size:19px;margin:26px 0 9px}p+p{margin-top:10px}b,strong{font-weight:750}code,pre,.mono,.n{font-family:"SFMono-Regular",Consolas,"Liberation Mono","Noto Sans Mono CJK KR",monospace}
+code{font-size:.91em;color:#164b7c;background:#edf4f9;border-radius:4px;padding:2px 5px}
+.w{max-width:1160px;margin:auto;padding-inline:36px}header{border-bottom:1px solid var(--line)}.bar{min-height:63px;display:flex;align-items:center;gap:12px}.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}.bar small{margin-left:auto;color:var(--muted);font-weight:600}.print{padding:6px 12px;background:white;border:1px solid #cfdce6;border-radius:7px;font-size:13px}
+.hero{display:grid;grid-template-columns: .91fr 1.09fr;gap:42px;align-items:center;padding-block:44px 40px}.over{font:700 12px/1.35 ui-monospace,monospace;letter-spacing:.12em;color:var(--teal);margin:0 0 12px}.desc{font-size:17px;line-height:1.65;margin:14px 0 24px;color:var(--muted)}.switch{border-radius:9px;padding:4px;background:#eaf0f4;display:inline-flex;gap:3px}.switch button{background:transparent;border:0;border-radius:6px;font-size:14px;font-weight:650;padding:6px 18px;color:var(--muted)}.switch button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #22395122}
+.result{display:flex;align-items:end;gap:26px;margin:17px 0 8px}.result div+div{padding-left:26px;border-left:1px solid var(--line)}.result small{display:block;color:var(--muted);font-size:13px}.result strong{font-size:31px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.45}.result div:nth-child(2) strong{color:var(--blue)}.result span{font-size:15px;margin-left:3px}.slide{width:100%;max-width:420px}input[type=range]{margin:8px 0 0;width:100%;accent-color:var(--blue);display:block;height:20px}.minmax{display:flex;justify-content:space-between;color:#546777;font-size:12px}
+.plot{background:#f5f8fb;border:1px solid #dce6ef;padding:20px 22px 16px;border-radius:17px}.plotRow,.legend{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;flex-wrap:wrap}.legend{justify-content:flex-start;gap:18px;color:#455b70;font-size:12px}.key{display:inline-block;background:var(--teal);width:9px;height:9px;margin:0 6px 1px 1px;vertical-align:middle;border-radius:100%}.key.test{background:#c7581a;border-radius:1px;transform:rotate(45deg)}.key.pred{background:white;border:2px solid var(--blue);width:12px;height:12px}.plot svg{display:block;width:100%;margin:6px 0 0;overflow:visible}.plot figcaption{border-top:1px solid var(--line);margin-top:10px;padding-top:11px;font-size:14px;line-height:1.6;color:var(--muted);min-height:56px}.plotRow b{color:var(--blue);font-size:14px}.plotRow .mono{font-size:14px}
+nav{border-block:1px solid var(--line);background:white;position:sticky;top:0;z-index:8}nav div{display:flex;gap:25px;align-items:center;overflow:auto;scrollbar-width:thin}nav a{display:block;flex:none;padding:14px 1px;border-bottom:3px solid transparent;color:#465c70;text-decoration:none;font-size:14px;font-weight:650}nav a:hover,nav a.current{border-color:var(--blue);color:var(--blue)}nav a:last-child{margin-left:auto}
+main{max-width:944px;padding-inline:36px;margin:auto}section{padding:42px 0;border-bottom:1px solid var(--line)}section .sectionhead{display:flex;align-items:center;gap:14px;margin-bottom:16px}.n{font-size:16px;line-height:1;color:#fff;background:var(--blue);border-radius:9px;display:grid;place-items:center;width:40px;height:40px;flex:none;font-weight:bold}.n.alt{background:var(--teal)}.sectionhead .tag{margin-left:auto;flex:none;color:var(--teal);font-size:13px;font-weight:700}section>p{color:#324a5c}.step{margin:18px 0 0;font-size:17px;color:var(--ink);font-weight:750}
+.block{border:1px solid #25445e;overflow:hidden;border-radius:10px;margin:14px 0;background:var(--code);color:#eff9ff;break-inside:avoid}.head{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#1e394f;padding:8px 15px;font-size:12px;font-weight:650;color:#cfdfeb}.head button{border:1px solid #57718a;background:none;border-radius:5px;color:white;padding:2px 10px;min-height:27px}.head button:hover{background:#355168}
+pre{font-size:14px;line-height:1.73;margin:0;padding:16px 19px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;tab-size:4}pre code{color:inherit;font-size:inherit;padding:0;background:none}.out{border-color:#cadfdc;color:#144a4a;background:#f1f8f7}.out .head{background:none;color:var(--teal);padding:12px 18px 0}.out pre{padding-top:7px}
+.note{margin:15px 0 0;padding:13px 17px;border-left:4px solid #008879;background:#f1f8f6;color:#215350;font-size:15px}.note b{color:#005c52;margin-right:6px}.note.warn{border-color:#c47336;background:#fff7ee;color:#663c20}.note.warn b{color:#8a3a09}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0;line-height:1.58}td,th{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg);font-weight:700;color:var(--muted)}td:first-child{font-weight:650;color:#133a59}tr:last-child td{border-bottom-color:#c9d7df}.score td,.score th{text-align:right;font-variant-numeric:tabular-nums}.score .focal{background:#edf4ff}.score .focal td{font-weight:700;color:#184b9b}details{border:1px solid var(--line);padding:12px 17px;border-radius:8px;margin:14px 0 0}summary{color:#204f86;font-weight:650;font-size:15px}details[open] summary{margin-bottom:12px}details p{font-size:15px}.check{display:flex;align-items:flex-start;gap:10px;margin-top:19px;cursor:pointer;color:#253d54;font-size:15px;font-weight:600}.check input{margin:5px 0 0;width:17px;height:17px;flex:none;accent-color:var(--teal)}.check:has(:checked){color:var(--teal)}.quiet{font-size:14px;color:var(--muted);line-height:1.65}.refs{padding:27px 0 55px;color:var(--muted);font-size:14px}.refs a{display:inline-block;margin:0 15px 4px 0}.foot{background:#f2f6f8}ul,ol{padding-left:1.5em}li+li{margin-top:6px}.quiz{background:var(--bg);padding:19px 20px;border-radius:10px;margin-top:16px}.quiz button{border:1px solid #c8d8e6;border-radius:7px;background:white;padding:8px 15px;margin:10px 7px 0 0;font-size:14px;font-weight:650}.quiz button[aria-pressed=true]{background:#204fbb;color:white}.quiz .reply{font-size:14px;line-height:1.6;margin-top:10px;color:#155667}.comment{color:#a2d7cf}.kw{color:#91cdfd;font-weight:700}.str{color:#ffdfa2}.tbl{overflow-x:auto}
+@media(max-width:960px){.hero{grid-template-columns:1fr 1.08fr;gap:24px}.w{padding-inline:24px}.result{gap:15px}.result div+div{padding-left:15px}.result strong{font-size:27px}.plot{padding:17px}.plotRow .mono{font-size:12px}.legend{gap:10px}nav div{gap:20px}}
+@media(max-width:770px){.hero{grid-template-columns:1fr;gap:18px;padding-block:27px 22px}.bar{min-height:55px}.desc{margin:9px 0 15px;font-size:16px}.bar small{display:none}.print{margin-left:auto}.w,main{padding-inline:19px}.slide{max-width:none}section{padding:30px 0}.sectionhead .tag{display:none}.result{gap:20px}.result div+div{padding-left:20px}th,td{padding:9px 7px;font-size:14px}body{font-size:15px}.n{width:34px;height:34px;font-size:15px}pre{font-size:13px;padding:14px}summary{font-size:14px}details{padding:11px 13px}.plot figcaption{min-height:0}nav div{gap:18px}.plotRow .mono{font-size:13px}.score th{min-width:48px}.result span{font-size:13px}.plot{padding:14px 12px}.legend{font-size:11px}.result strong{font-size:26px}}
+@media(max-width:380px){.result{gap:10px}.result div+div{padding-left:10px}.result strong{font-size:24px}.switch button{padding:5px 12px}.plotRow b,.plotRow .mono{font-size:12px}.plotRow{gap:3px}.hero h1{font-size:31px}}
+@media print{body{font-size:10.5pt;line-height:1.52;color:#122435}.w,main{padding-inline:0}.hero{display:grid;grid-template-columns:1fr 1fr;padding-block:16px;gap:20px}.plot{padding:13px}h1{font-size:24pt}h2{font-size:17pt}h3{font-size:13pt}.desc{font-size:11pt}.result strong{font-size:18pt}.result{gap:9px}.result div+div{padding-left:9px}nav,.print,.switch,.slide,.head button,.quiz button{display:none}.bar{min-height:39px}.block,.out,.head,.block span{background:white;color:#142b40;border-color:#d2dce2}.head{padding-bottom:0}pre{font-size:9pt;line-height:1.5;padding:10px 13px}.n,.n.alt{color:var(--blue);border:1px solid #a1b1c1;background:none}section{padding:19px 0}section .sectionhead{margin-bottom:10px}h2,h3,.sectionhead,summary{break-after:avoid}.note,table,.plot,.quiz,.check{break-inside:avoid}a{color:inherit}td,th{font-size:9.5pt;padding:6px}.refs{padding-bottom:0}.foot{background:none}details:not([open]){display:none}@page{margin:16mm}}
+</style>
+</head>
+<body id="top">
+<header><div class="w bar">
+<a class="logo" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32"><rect fill="#174bad" width="36" height="36" rx="9"/><path d="M7 26L29 10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g fill="#94eace"><circle cx="10" cy="16" r="2.6"/><circle cx="22" cy="24" r="2.6"/><circle cx="18" cy="10" r="2.6"/></g></svg>Python 실습 노트</a>
+<small>RHEL 9.9 &nbsp;·&nbsp; Python 3.12 &nbsp;·&nbsp; CPU 실습</small><button class="print" onclick="window.print()">인쇄 / PDF</button>
+</div></header>
+<div class="w hero">
+<div><p class="over">PYTHON &amp; MACHINE LEARNING</p>
+<h1>Python <span>+ AI</span> 기초 실습</h1>
+<p class="desc">공부 시간을 바꾸면 예상 점수는 어떻게 달라질까요?<br>두 가지 예측법을 비교하고 Python으로 직접 확인해 보세요.</p>
+<div class="switch" role="group" aria-label="예측 방법"><button id="reg" aria-pressed="true">선형회귀</button><button id="avg" aria-pressed="false">평균값으로 예측</button></div>
+<div class="result" aria-live="polite">
+<div><small><label for="hours">공부 시간</label></small><strong id="val">6</strong><span>시간</span></div>
+<div><small>예상 점수</small><strong id="pred">70.0</strong><span>점</span></div>
+<div><small>평가 MAE</small><strong id="mae">3.00</strong><span>점</span></div>
+</div>
+<div class="slide"><input type="range" id="hours" min="1" max="10" value="6" step="0.5"><div class="minmax"><span>1시간</span><span>10시간</span></div></div>
+</div>
+<figure class="plot">
+<div class="plotRow"><b>공부 시간과 시험 점수</b><span class="mono" id="formula">y = 5x + 40</span></div>
+<svg id="plot" role="img" aria-label="학습 데이터 20개와 평가 데이터 5개, 6시간 예측 70점" viewBox="0 0 486 254"><g font-size="12.5" fill="#4b6275" font-family="sans-serif"><path d="M35 205.0 H472" stroke="#d9e2e9"/><text x="25" y="209.0" text-anchor="end">40</text><path d="M35 174.0 H472" stroke="#d9e2e9"/><text x="25" y="178.0" text-anchor="end">50</text><path d="M35 143.0 H472" stroke="#d9e2e9"/><text x="25" y="147.0" text-anchor="end">60</text><path d="M35 112.0 H472" stroke="#d9e2e9"/><text x="25" y="116.0" text-anchor="end">70</text><path d="M35 81.0 H472" stroke="#d9e2e9"/><text x="25" y="85.0" text-anchor="end">80</text><path d="M35 50.0 H472" stroke="#d9e2e9"/><text x="25" y="54.0" text-anchor="end">90</text><path d="M35 19.0 H472" stroke="#d9e2e9"/><text x="25" y="23.0" text-anchor="end">100</text><text x="42" y="226" text-anchor="middle">1</text><text x="89" y="226" text-anchor="middle">2</text><text x="136" y="226" text-anchor="middle">3</text><text x="183" y="226" text-anchor="middle">4</text><text x="230" y="226" text-anchor="middle">5</text><text x="277" y="226" text-anchor="middle">6</text><text x="324" y="226" text-anchor="middle">7</text><text x="371" y="226" text-anchor="middle">8</text><text x="418" y="226" text-anchor="middle">9</text><text x="465" y="226" text-anchor="middle">10</text><text x="254" text-anchor="middle" y="249">공부 시간 (시간)</text></g><line id="guide" stroke-dasharray="4 4" stroke="#8099b8" y1="112.0" y2="206" x1="277" x2="277"/><line id="line" stroke="#204fbb" stroke-width="2.8" stroke-linecap="round" x1="42" x2="465" y1="189.5" y2="50.0"/><circle cx="42" cy="201.9" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 1시간 41점</title></circle><circle cx="89" cy="167.8" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 2시간 52점</title></circle><circle cx="136" cy="174.0" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 3시간 50점</title></circle><circle cx="183" cy="130.6" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 4시간 64점</title></circle><circle cx="230" cy="136.8" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 5시간 62점</title></circle><circle cx="277" cy="99.6" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 6시간 74점</title></circle><circle cx="324" cy="102.7" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 7시간 73점</title></circle><circle cx="371" cy="65.5" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 8시간 85점</title></circle><circle cx="418" cy="74.8" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 9시간 82점</title></circle><circle cx="465" cy="37.6" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 10시간 94점</title></circle><circle cx="42" cy="177.1" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 1시간 49점</title></circle><circle cx="89" cy="180.2" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 2시간 48점</title></circle><circle cx="136" cy="143.0" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 3시간 60점</title></circle><circle cx="183" cy="155.4" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 4시간 56점</title></circle><circle cx="230" cy="118.2" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 5시간 68점</title></circle><circle cx="277" cy="124.4" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 6시간 66점</title></circle><circle cx="324" cy="90.3" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 7시간 77점</title></circle><circle cx="371" cy="96.5" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 8시간 75점</title></circle><circle cx="418" cy="56.2" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 9시간 88점</title></circle><circle cx="465" cy="62.4" r="4.5" fill="#007968" stroke="#fff" stroke-width="1"><title>학습 · 10시간 86점</title></circle><path d="M89 159.1 l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#c7581a" stroke="#fff"><title>평가 · 2시간 53점</title></path><path d="M183 143.6 l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#c7581a" stroke="#fff"><title>평가 · 4시간 58점</title></path><path d="M277 90.9 l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#c7581a" stroke="#fff"><title>평가 · 6시간 75점</title></path><path d="M371 78.5 l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#c7581a" stroke="#fff"><title>평가 · 8시간 79점</title></path><path d="M418 72.30000000000001 l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#c7581a" stroke="#fff"><title>평가 · 9시간 81점</title></path><circle id="marker" cx="277" cy="112.0" r="6.3" fill="white" stroke="#204fbb" stroke-width="3"/></svg>
+<div class="legend"><span><i class="key"></i>학습 20건</span><span><i class="key test"></i>평가 5건</span><span><i class="key pred"></i>예측값</span></div>
+<figcaption id="caption">6시간 공부한 평가 사례의 실제 점수는 75점입니다. 예측한 70점과 5점 차이가 납니다.</figcaption>
+</figure></div>
+<noscript><div class="w note">위 그래프는 6시간을 선택한 예입니다. 슬라이더와 복사 기능은 JavaScript를 허용한 브라우저에서 사용할 수 있습니다. 아래 명령은 직접 복사해 실행할 수 있습니다.</div></noscript>
+<nav aria-label="목차"><div class="w"><a href="#setup">환경 구성</a><a href="#basics">01 문법</a><a href="#data">02 데이터</a><a href="#model">03 예측</a><a href="#sklearn">04 시각화</a><a href="#llm">05 생성형 AI</a><a href="#bonus">보안 응용</a><a href="#verify">점검</a></div></nav>
+<main>
+<section id="setup">
+<div class="sectionhead"><span class="n">00</span><h2>실습 폴더와 가상환경 만들기</h2></div>
+<p>기본 과정은 Python 표준 라이브러리만 사용합니다. Python과 예제 파일이 준비되면 인터넷이나 GPU, API 키 없이 03까지 진행할 수 있습니다. 위 그래프는 배포된 가상 데이터의 결과를 브라우저 안에서 계산합니다.</p>
+<p class="step">1. RHEL 9.9에서 Python 3.12 설치</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>sudo dnf install -y python3.12 python3.12-pip unzip
+python3.12 --version</code></pre></div>
+<p class="quiet">RHEL 9 패키지 저장소를 사용할 수 있어야 합니다. 관리자 권한은 운영체제 패키지를 설치할 때만 사용합니다. 이 실습에서는 SELinux 설정이나 방화벽을 변경할 필요가 없습니다.</p>
+<p class="step">2. 압축을 풀고 프로젝트 전용 Python 활성화</p>
+<p>일반 사용자로 로그인한 뒤 <code>Python_AI_Lab.zip</code>을 홈 디렉터리에 복사합니다. 처음에는 같은 이름의 실습 폴더가 없는 곳에서 시작하세요.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>cd ~
+unzip Python_AI_Lab.zip
+cd python-ai-lab
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -c &quot;import sys; print(sys.executable); print(sys.prefix != sys.base_prefix)&quot;</code></pre></div>
+<div class="note"><b>확인</b> 출력 경로가 <code>python-ai-lab/.venv/bin/python</code>으로 끝나고 마지막 값이 <code>True</code>이면 준비가 끝났습니다. 이 가상환경에 설치한 패키지는 시스템 Python과 분리됩니다.</div>
+<details><summary>새 터미널을 열었거나 이미 압축을 풀었다면</summary><p>파일이 있는 폴더로 이동합니다. 첫 실행이라 <code>.venv</code>가 없으면 그 폴더에서 <code>python3.12 -m venv .venv</code>를 한 번만 실행하세요.</p><div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>cd ~/python-ai-lab
+source .venv/bin/activate
+python --version</code></pre></div><p>작업을 마칠 때는 <code>deactivate</code>를 입력합니다. 다음에 가상환경을 다시 활성화해도 설치한 패키지는 남아 있습니다.</p></details>
+<details><summary>Windows 11에서 직접 실행하는 경우</summary><p>Python 3.12와 <code>py</code> 런처가 설치된 PC에서 ZIP을 풀고 <code>python-ai-lab</code> 폴더의 PowerShell을 엽니다. 다음 명령은 스크립트 실행 정책을 바꾸지 않습니다.</p><div class="block "><div class="head"><span>PowerShell</span><button type="button" class="copy" aria-label="PowerShell 복사">복사</button></div><pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe 01_basics.py
+.\.venv\Scripts\python.exe 02_data.py
+.\.venv\Scripts\python.exe 03_regression.py --hours 6</code></pre></div><p>아래의 <code>python</code> 명령은 모두 <code>.&#92;.venv&#92;Scripts&#92;python.exe</code>로 바꾸세요. <code>cat</code> 대신 <code>Get-Content</code>를 씁니다. Ollama를 사용한다면 같은 PC에 설치해야 합니다.</p></details>
+</section>
+<section id="basics">
+<div class="sectionhead"><span class="n">01</span><h2>점수 세 개로 평균 구하기</h2><span class="tag">기본</span></div>
+<p>세 과목 점수를 리스트에 넣습니다. <code>for</code>로 과목별 점수를 출력하고 <code>average()</code> 함수가 반환한 평균을 <code>if</code>에서 비교합니다. 여기서는 사람이 목표 점수를 80점으로 정합니다.</p>
+<div class="block "><div class="head"><span>Python · 01_basics.py</span><button type="button" class="copy" aria-label="Python · 01_basics.py 복사">복사</button></div><pre><code><span class="str">&quot;&quot;&quot;01. 리스트에 점수 세 개를 담고 직접 정한 기준으로 결과를 출력합니다.&quot;&quot;&quot;</span>
+
+
+<span class="kw">def</span> average(scores):
+    <span class="kw">return</span> <span class="kw">sum</span>(scores) / <span class="kw">len</span>(scores)
+
+
+scores = [80, 90, 70]
+<span class="kw">for</span> number, score in <span class="kw">enumerate</span>(scores, start=1):
+    <span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">과목 </span><span class="str">{</span>number<span class="str">}</span><span class="str">  |  </span><span class="str">{</span>score<span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)
+
+mean_score = average(scores)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">총점 </span><span class="str">{</span><span class="kw">sum</span>(scores)<span class="str">}</span><span class="str">점  |  평균 </span><span class="str">{</span>mean_score<span class="str">:</span><span class="str">.1f</span><span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)
+<span class="kw">if</span> mean_score &gt;= 80:
+    <span class="kw">print</span>(<span class="str">&quot;</span><span class="str">결과  |  목표 달성</span><span class="str">&quot;</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="str">&quot;</span><span class="str">결과  |  추가 학습</span><span class="str">&quot;</span>)</code></pre></div>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 01_basics.py</code></pre></div>
+<div class="block out"><div class="head"><span>실행 결과</span></div><pre><code>과목 1  |  80점
+과목 2  |  90점
+과목 3  |  70점
+총점 240점  |  평균 80.0점
+결과  |  목표 달성</code></pre></div>
+<details><summary>직접 바꾸기 · 마지막 점수를 70에서 60으로 바꾸면?</summary><p>총점은 230점, 평균은 소수 첫째 자리까지 76.7점이므로 <b>추가 학습</b>이 출력됩니다. 수정 전에는 80점과 기준값이 같아 <code>&gt;=</code> 조건이 참입니다. 원본 테스트 전에 점수를 70으로 되돌리세요.</p></details>
+<label class="check"><input type="checkbox">평균을 직접 계산하고 조건에 따라 결과가 바뀌는 것을 확인했다.</label>
+</section>
+<section id="data">
+<div class="sectionhead"><span class="n">02</span><h2>CSV에서 입력과 정답 찾기</h2><span class="tag">기본</span></div>
+<p>한 행은 한 명의 가상 학생입니다. 입력 특성 <code>hours</code>는 공부 시간이고, 목표값 <code>score</code>는 시험 점수입니다. 두 파일의 열은 같지만 역할은 다릅니다.</p>
+<table><thead><tr><th>파일</th><th>행 수</th><th>사용 목적</th></tr></thead><tbody><tr><td><code>data/train.csv</code></td><td>20</td><td>직선의 기울기와 절편, 비교할 평균 점수를 구합니다.</td></tr><tr><td><code>data/test.csv</code></td><td>5</td><td>학습을 마친 뒤 실제 점수와 예측값을 비교합니다.</td></tr></tbody></table>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 02_data.py</code></pre></div>
+<div class="block out"><div class="head"><span>실행 결과</span></div><pre><code>학습 데이터 20건
+공부 시간 1~10시간  |  평균 5.5시간
+시험 점수 41~94점  |  평균 67.5점</code></pre></div>
+<p><code>csv.DictReader</code>는 첫 줄의 열 이름을 키로 사용합니다. 첫 번째 데이터 행에서 <code>row["hours"]</code>는 문자열 <code>"1"</code>입니다. <code>float()</code>를 거쳐 숫자 <code>1.0</code>이 되면 덧셈과 평균 계산이 가능합니다.</p>
+<details><summary>전체 코드 보기 · 02_data.py</summary><div class="block "><div class="head"><span>Python · 02_data.py</span><button type="button" class="copy" aria-label="Python · 02_data.py 복사">복사</button></div><pre><code><span class="str">&quot;&quot;&quot;02. 학습용 CSV를 한 줄씩 읽고 각 열의 범위와 평균을 확인합니다.&quot;&quot;&quot;</span>
+
+<span class="kw">import</span> csv
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+<span class="kw">from</span> statistics <span class="kw">import</span> mean
+
+<span class="comment"># 프로그램 파일이 있는 폴더에서 시작하므로 어디서 실행해도 같은 CSV를 읽습니다.</span>
+path = Path(__file__).resolve().parent / <span class="str">&quot;</span><span class="str">data</span><span class="str">&quot;</span> / <span class="str">&quot;</span><span class="str">train.csv</span><span class="str">&quot;</span>
+hours = []
+scores = []
+
+<span class="kw">with</span> path.open(encoding=<span class="str">&quot;</span><span class="str">utf-8-sig</span><span class="str">&quot;</span>, newline=<span class="str">&quot;</span><span class="str">&quot;</span>) <span class="kw">as</span> file:
+    <span class="kw">for</span> row in csv.DictReader(file):
+        <span class="comment"># CSV의 값은 문자열입니다. 산술 연산 전에 숫자로 바꿉니다.</span>
+        hours.append(<span class="kw">float</span>(row[<span class="str">&quot;</span><span class="str">hours</span><span class="str">&quot;</span>]))
+        scores.append(<span class="kw">float</span>(row[<span class="str">&quot;</span><span class="str">score</span><span class="str">&quot;</span>]))
+
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">학습 데이터 </span><span class="str">{</span><span class="kw">len</span>(scores)<span class="str">}</span><span class="str">건</span><span class="str">&quot;</span>)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">공부 시간 </span><span class="str">{</span><span class="kw">min</span>(hours)<span class="str">:</span><span class="str">g</span><span class="str">}</span><span class="str">~</span><span class="str">{</span><span class="kw">max</span>(hours)<span class="str">:</span><span class="str">g</span><span class="str">}</span><span class="str">시간  |  평균 </span><span class="str">{</span>mean(hours)<span class="str">:</span><span class="str">.1f</span><span class="str">}</span><span class="str">시간</span><span class="str">&quot;</span>)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">시험 점수 </span><span class="str">{</span><span class="kw">min</span>(scores)<span class="str">:</span><span class="str">g</span><span class="str">}</span><span class="str">~</span><span class="str">{</span><span class="kw">max</span>(scores)<span class="str">:</span><span class="str">g</span><span class="str">}</span><span class="str">점  |  평균 </span><span class="str">{</span>mean(scores)<span class="str">:</span><span class="str">.1f</span><span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)</code></pre></div></details>
+<div class="note"><b>생각해 보기</b> 모든 사람에게 67.5점을 예측하면 얼마나 틀릴까요? 이 단순한 방법을 비교 기준으로 정해 두면 회귀 모델이 얼마나 나아졌는지 측정할 수 있습니다.</div>
+<label class="check"><input type="checkbox">학습 파일과 평가 파일을 구분하고 학습 점수의 평균을 확인했다.</label>
+</section>
+<section id="model">
+<div class="sectionhead"><span class="n">03</span><h2>데이터로 점수 예측식 학습하기</h2><span class="tag">기본</span></div>
+<p><b>회귀</b>는 점수처럼 연속적인 수치를 예측하는 방법입니다. <code>linear_regression(x, y)</code>는 학습 데이터에서 실제 점수와 직선 사이의 세로 차이를 제곱한 값들의 합이 가장 작아지도록 기울기와 절편을 구합니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 03_regression.py --hours 6</code></pre></div>
+<div class="block out"><div class="head"><span>실행 결과</span></div><pre><code>학습한 식  |  예측 점수 = 5.00 × 공부 시간 + 40.00
+6시간 예측  |  70.0점
+평가 5건  |  절대 오차 [3.0, 2.0, 5.0, 1.0, 4.0]
+평균값 기준 MAE  |  11.30점
+선형회귀 MAE     |  3.00점</code></pre></div>
+<p>학습 결과는 <b>예측 점수 = 5 × 공부 시간 + 40</b>입니다. 6시간을 넣으면 70점, 7.5시간을 넣으면 77.5점입니다. 시간을 바꿔도 평가용 학생 5명은 그대로여서 MAE가 같습니다.</p>
+<details><summary>전체 코드 보기 · 03_regression.py</summary><p><code>lab_io.py</code>가 시간 입력과 CSV 읽기를 담당합니다. <code>read_pairs()</code>는 각 행을 <code>(시간, 점수)</code>로 묶어 반환합니다. <code>x</code>와 <code>y</code>에는 각각 첫 번째 값과 두 번째 값이 들어갑니다.</p><div class="block "><div class="head"><span>Python · 03_regression.py</span><button type="button" class="copy" aria-label="Python · 03_regression.py 복사">복사</button></div><pre><code><span class="str">&quot;&quot;&quot;03. Python 표준 라이브러리로 직선을 학습하고 두 가지 예측법을 비교합니다.&quot;&quot;&quot;</span>
+
+<span class="kw">from</span> statistics <span class="kw">import</span> linear_regression, mean
+
+<span class="kw">from</span> lab_io <span class="kw">import</span> get_hours, read_pairs
+
+hours = get_hours()
+train = read_pairs(<span class="str">&quot;</span><span class="str">train.csv</span><span class="str">&quot;</span>)
+x = [hour <span class="kw">for</span> hour, score in train]
+y = [score <span class="kw">for</span> hour, score in train]
+
+<span class="comment"># 학습에는 train.csv만 사용합니다. 기울기와 절편은 데이터에서 구합니다.</span>
+slope, intercept = linear_regression(x, y)
+baseline = mean(y)
+
+
+<span class="kw">def</span> predict(hour):
+    <span class="kw">return</span> slope * hour + intercept
+
+
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">학습한 식  |  예측 점수 = </span><span class="str">{</span>slope<span class="str">:</span><span class="str">.2f</span><span class="str">}</span><span class="str"> × 공부 시간 + </span><span class="str">{</span>intercept<span class="str">:</span><span class="str">.2f</span><span class="str">}</span><span class="str">&quot;</span>)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">{</span>hours<span class="str">:</span><span class="str">g</span><span class="str">}</span><span class="str">시간 예측  |  </span><span class="str">{</span>predict(hours)<span class="str">:</span><span class="str">.1f</span><span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)
+
+<span class="comment"># 평가용 데이터로 정답을 대조합니다. 반올림은 출력할 때만 합니다.</span>
+errors = []
+base_errors = []
+<span class="kw">for</span> hour, actual in read_pairs(<span class="str">&quot;</span><span class="str">test.csv</span><span class="str">&quot;</span>):
+    prediction = predict(hour)
+    errors.append(<span class="kw">abs</span>(actual - prediction))
+    base_errors.append(<span class="kw">abs</span>(actual - baseline))
+
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">평가 </span><span class="str">{</span><span class="kw">len</span>(errors)<span class="str">}</span><span class="str">건  |  절대 오차 </span><span class="str">{</span>[<span class="kw">round</span>(e, 2) <span class="kw">for</span> e in errors]<span class="str">}</span><span class="str">&quot;</span>)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">평균값 기준 MAE  |  </span><span class="str">{</span>mean(base_errors)<span class="str">:</span><span class="str">.2f</span><span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)
+<span class="kw">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">선형회귀 MAE     |  </span><span class="str">{</span>mean(errors)<span class="str">:</span><span class="str">.2f</span><span class="str">}</span><span class="str">점</span><span class="str">&quot;</span>)</code></pre></div></details>
+<h3>평균 절대 오차를 직접 계산해 보기</h3>
+<p>예측과 실제 값의 차이에 절댓값을 취한 다음 평균을 냅니다. MAE가 작을수록 이 평가 데이터에서 예측값이 실제 점수에 가깝습니다.</p>
+<table class="score"><thead><tr><th>시간</th><th>실제 점수</th><th>예측 점수</th><th>절대 오차</th></tr></thead><tbody><tr><td>2</td><td>53</td><td>50</td><td>3</td></tr><tr><td>4</td><td>58</td><td>60</td><td>2</td></tr><tr class="focal"><td>6</td><td>75</td><td>70</td><td>5</td></tr><tr><td>8</td><td>79</td><td>80</td><td>1</td></tr><tr><td>9</td><td>81</td><td>85</td><td>4</td></tr></tbody></table>
+<p><b>선형회귀 MAE</b>는 (3 + 2 + 5 + 1 + 4) ÷ 5 = <b>3.00점</b>입니다. 학습 평균 67.5점으로만 예측한 경우에는 11.30점입니다. 회귀 모델의 평균 절대 오차가 8.30점 작습니다.</p>
+<div class="note warn"><b>해석 범위</b> 규칙이 잘 보이도록 만든 가상 자료입니다. 실제 학생이 한 시간 더 공부하면 정확히 5점 오를 것이라고 결론 내릴 수 없습니다. 입력은 관측 범위인 1~10시간으로 제한했습니다.</div>
+<div class="quiz" data-correct="1" data-why="회귀식에 8을 넣으면 80점입니다. 실제 79점과의 차이는 1점입니다."><b>8시간 공부한 평가 사례의 절대 오차는 몇 점일까요?</b><div><button>0점</button><button>1점</button><button>3점</button><button>5점</button></div><p class="reply" aria-live="polite">답을 고르면 풀이가 표시됩니다.</p></div>
+<label class="check"><input type="checkbox">두 가지 예측법을 비교하고, 한 사람의 절대 오차와 전체 MAE의 차이를 설명할 수 있다.</label>
+</section>
+<section id="sklearn">
+<div class="sectionhead"><span class="n alt">04</span><h2>scikit-learn으로 다시 학습하고 그래프 만들기</h2><span class="tag">선택</span></div>
+<p>가상환경을 활성화한 상태에서 패키지를 설치합니다. NumPy로 직선을 그릴 좌표를 만들고, pandas로 표를 다루며, scikit-learn으로 학습하고, Matplotlib으로 그림을 저장합니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check</code></pre></div>
+<p class="quiet"><code>python -m pip check</code>의 정상 결과는 <code>No broken requirements found.</code>입니다. 인터넷을 사용할 수 없는 환경에서는 아래 오프라인 설치 방법을 참고하세요.</p>
+<details><summary>Host-Only 환경에 패키지를 미리 준비하는 방법</summary><p>같은 CPU 아키텍처와 RHEL 버전, Python 3.12를 쓰는 인터넷 연결 장비에서 프로젝트 폴더로 이동해 가상환경을 활성화한 뒤 실행합니다.</p><div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python -m pip download --only-binary=:all: -r requirements.txt -d wheelhouse</code></pre></div><p>완성된 <code>wheelhouse</code> 폴더를 통째로 실습 VM의 <code>python-ai-lab</code> 폴더 아래에 옮깁니다. 대상 VM에서도 가상환경을 활성화한 뒤 다음 명령을 실행하세요.</p><div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python -m pip install --no-index --find-links=wheelhouse -r requirements.txt
+python -m pip check</code></pre></div><p>이 절차는 Python 패키지만 준비합니다. RHEL의 Python과 unzip은 별도로 설치되어 있어야 합니다. Ollama 모델은 이 폴더에 포함되지 않습니다.</p></details>
+<h3>코드에서 확인할 두 단계</h3>
+<div class="block "><div class="head"><span>Python · 04_sklearn.py 발췌</span><button type="button" class="copy" aria-label="Python · 04_sklearn.py 발췌 복사">복사</button></div><pre><code>X_train = train[[<span class="str">&quot;</span><span class="str">hours</span><span class="str">&quot;</span>]]
+y_train = train[<span class="str">&quot;</span><span class="str">score</span><span class="str">&quot;</span>]
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+sample = pd.DataFrame({<span class="str">&quot;</span><span class="str">hours</span><span class="str">&quot;</span>: [hours]})
+score = <span class="kw">float</span>(model.predict(sample)[0])</code></pre></div>
+<p>첫 번째 <code>fit()</code>은 학습 데이터에서 관계를 찾습니다. 다음 <code>predict()</code>는 학습한 관계를 새 입력에 적용합니다. <code>train[["hours"]]</code>는 열 하나짜리 2차원 표이며 <code>train["score"]</code>는 1차원 열입니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 04_sklearn.py</code></pre></div>
+<div class="block out"><div class="head"><span>실행 결과</span></div><pre><code>학습 X (20, 1)  |  y (20,)
+6시간 예측  |  70.0점
+평균값 기준 MAE  |  11.30점
+선형회귀 MAE     |  3.00점
+저장  |  output/metrics.json, output/predictions.csv, output/regression.png</code></pre></div>
+<p>그래프에서 청록색 원은 학습 데이터, 주황색 마름모는 평가 데이터, 파란색 빈 원은 선택한 시간의 예측입니다. 가로 점선은 학습 평균입니다. 출력 파일은 서버에 그래픽 화면이 없어도 생성됩니다.</p>
+<table><thead><tr><th>결과 파일</th><th>확인할 항목</th></tr></thead><tbody>
+<tr><td><code>output/metrics.json</code></td><td>기울기 5, 절편 40, 기본 입력 6시간, 예측 70점, MAE 3점</td></tr>
+<tr><td><code>output/predictions.csv</code></td><td>평가 사례별 실제 점수, 예측 점수와 절대 오차</td></tr>
+<tr><td><code>output/regression.png</code></td><td>학습 데이터, 평가 데이터, 회귀 직선과 평균값 기준선</td></tr></tbody></table>
+<p class="quiet">다시 실행하면 위 세 파일을 갱신합니다. <code>expected/</code>에는 원본 데이터와 기본 입력으로 만든 비교용 결과가 있습니다. <code>--hours 7.5</code>를 붙여 빈 원이 이동하는지 확인하세요.</p>
+<label class="check"><input type="checkbox">03과 04의 MAE가 일치하고 세 결과 파일이 만들어졌다.</label>
+</section>
+<section id="llm">
+<div class="sectionhead"><span class="n alt">05</span><h2>로컬 언어 모델에 질문하고 답 검산하기</h2><span class="tag">선택</span></div>
+<p>이번에는 이미 학습된 언어 모델을 불러와 설명을 생성합니다. 04의 패키지나 실행 결과는 필요하지 않습니다. 먼저 <code>--dry-run</code>을 사용해 네트워크 요청 없이 질문을 확인하세요.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 05_ollama.py --dry-run</code></pre></div>
+<details><summary>보낼 JSON 미리 보기</summary><div class="block out"><div class="head"><span>JSON · 요청 본문</span></div><pre><code>{
+  &quot;model&quot;: &quot;llama3.2:3b&quot;,
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;평균 절대 오차(MAE)를 초보자에게 한국어로 설명해 줘. 실제 점수가 [70, 90]이고 예측 점수가 [72, 86]일 때 각 절대 오차와 MAE를 계산하고 단위를 적어 줘.&quot;
+    }
+  ],
+  &quot;stream&quot;: false
+}</code></pre></div><p><code>messages</code>에는 대화가 들어갑니다. <code>stream</code>을 <code>false</code>로 설정하면 답변을 한 번에 받아 <code>message.content</code>에서 읽을 수 있습니다.</p></details>
+<h3>실제로 답변을 받으려면</h3>
+<p>예제는 Python을 실행한 컴퓨터의 <code>127.0.0.1:11434/api/chat</code>으로 요청합니다. Ollama가 Kali VM에만 있다면 해당 VM에서 05 파일을 실행해도 됩니다. 별도 VM에서 통신하도록 포트를 개방할 필요가 없습니다.</p>
+<details><summary>Ollama를 처음 설치하는 Linux 사용자</summary><p>인터넷 연결이 필요합니다. <a href="https://docs.ollama.com/linux">공식 Linux 설치 문서</a>를 확인한 뒤 설치 스크립트를 내려받습니다. 내용을 검토하고 실행합니다.</p><div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>curl -fsSL https://ollama.com/install.sh -o ollama-install.sh
+less ollama-install.sh
+sh ollama-install.sh</code></pre></div><p><code>less</code>는 <code>q</code>로 종료합니다. 설치가 끝나면 <code>ollama list</code>로 서비스 응답을 확인합니다. systemd 서비스가 설치되었으나 중지되어 있다면 <code>sudo systemctl start ollama</code>를 실행하세요. 수동 설치 환경은 별도 터미널에서 <code>ollama serve</code>를 실행한 상태로 둡니다.</p></details>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>ollama list</code></pre></div>
+<p><code>llama3.2:3b</code>가 목록에 없을 때만 다음 다운로드 명령을 실행합니다. 모델 파일은 약 2GB이며 실행 중에는 추가 메모리가 필요합니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>ollama pull llama3.2:3b</code></pre></div>
+<p>로컬에 준비된 모델로 기본 질문을 보내고 이어서 다른 질문도 하나 보냅니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python 05_ollama.py
+python 05_ollama.py --model llama3.2:3b --prompt &quot;오차와 평균 절대 오차의 차이를 한 문장으로 설명해 줘.&quot;</code></pre></div>
+<p>기본 문제의 실제 점수는 70점과 90점, 예측은 72점과 86점입니다. 두 절대 오차는 2점과 4점이므로 <b>MAE는 3점</b>입니다. 답변에 계산 과정과 단위가 있는지 확인합니다.</p>
+<div class="note"><b>실습 팁</b> 언어 모델의 답은 달라질 수 있습니다. 같은 계산을 Python으로 검산하세요. 입력에는 가상 점수만 사용하고 학생 개인정보, 실제 인증 정보와 원본 운영 로그는 넣지 마세요.</div>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python -c &quot;print((abs(70-72) + abs(90-86)) / 2)&quot;</code></pre></div>
+<label class="check"><input type="checkbox">요청 본문을 확인하고 실제 모델의 답과 Python 계산 결과를 대조했다.</label>
+</section>
+<section id="bonus">
+<div class="sectionhead"><span class="n alt">+</span><h2>보안 응용 · 로그인 실패 기록 분류하기</h2></div>
+<p>점수를 예측하는 회귀에 이어 <b>정상</b>과 <b>검토 필요</b> 중 하나를 선택하는 분류를 실습합니다. 04에서 설치한 scikit-learn이 필요합니다. 가상 계정 8개의 10분간 로그인 실패 횟수와 판정값을 사용해 깊이가 1인 결정 트리를 학습합니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python bonus_logs.py</code></pre></div>
+<div class="block out"><div class="head"><span>실행 결과</span></div><pre><code>학습한 기준  |  10분간 실패 횟수 &gt; 4.5이면 검토 필요
+실패  3회  |  실제 정상  |  예측 정상  |  일치
+실패  6회  |  실제 정상  |  예측 검토 필요  |  오탐
+실패  8회  |  실제 검토 필요  |  예측 검토 필요  |  일치
+실패 11회  |  실제 검토 필요  |  예측 검토 필요  |  일치
+정확도  |  3/4 = 75%
+토의  |  정상 계정도 여러 번 실패할 수 있습니다. 추가로 어떤 정보를 확인할까요?</code></pre></div>
+<p>트리가 학습한 4.5는 실패 횟수 4회와 5회 사이의 경계입니다. 네 사례 중 세 건을 맞혔지만 6회 실패한 정상 계정도 검토 대상으로 분류했습니다. 이 프로그램은 분류 결과만 출력합니다.</p>
+<div class="quiz" data-correct="0" data-why="정상인 계정을 검토 대상으로 예측했으므로 오탐입니다. 계정 소유자 본인 확인 결과나 평소 로그인 패턴을 추가로 살펴볼 수 있습니다."><b>6회 실패한 정상 계정의 판정은 무엇일까요?</b><div><button>오탐</button><button>미탐</button><button>정상 판정</button></div><p class="reply" aria-live="polite">정답을 하나 선택하세요.</p></div>
+<p class="quiet" style="margin-top:12px">표본이 작고 가상으로 만든 기록입니다. 여기서 얻은 임계값이나 정확도를 운영 환경에 그대로 적용하지 마세요.</p>
+</section>
+<section id="verify">
+<div class="sectionhead"><span class="n">✓</span><h2>실행 확인과 문제 해결</h2></div>
+<p>배포본 상태에서 프로젝트 폴더의 가상환경을 활성화하고 다음 명령을 실행합니다. 테스트는 실제 Ollama 서버로 요청을 보내지 않습니다.</p>
+<div class="block "><div class="head"><span>Bash</span><button type="button" class="copy" aria-label="Bash 복사">복사</button></div><pre><code>python -m unittest discover -s tests -v</code></pre></div>
+<p><b>기본 환경</b>에서는 12개 통과와 2개 건너뜀, <b>패키지를 설치한 환경</b>에서는 14개 통과가 정상입니다. 실습 중 코드를 변경했다면 원본 결과와 달라질 수 있습니다.</p>
+<table><thead><tr><th>증상</th><th>확인 순서</th></tr></thead><tbody>
+<tr><td>Python 3.12 패키지를 찾지 못함</td><td><code>cat /etc/redhat-release</code>와 <code>dnf repolist --enabled</code>로 배포판과 AppStream 저장소 사용 여부를 확인합니다.</td></tr>
+<tr><td>파일이 없다고 표시됨</td><td><code>pwd</code>와 <code>ls</code>로 현재 폴더에 <code>01_basics.py</code>와 <code>data</code>가 함께 있는지 확인합니다.</td></tr>
+<tr><td>ModuleNotFoundError</td><td><code>python -m pip --version</code> 경로에 <code>.venv</code>가 있는지 확인한 뒤 04의 설치 명령을 다시 실행합니다. 설치 이름은 <code>scikit-learn</code>, 코드의 가져오기 이름은 <code>sklearn</code>입니다.</td></tr>
+<tr><td>Ollama 통신 오류 또는 HTTP 404</td><td>같은 VM에서 <code>ollama list</code>를 실행합니다. 서비스가 응답하면 설치된 태그를 확인하고 <code>--model</code>에 정확히 입력합니다. 연결이 안 되면 <code>systemctl status ollama --no-pager</code>로 확인합니다.</td></tr>
+<tr><td>모델 응답 시간 초과</td><td>기본 소켓 대기 시간은 120초입니다. <code>free -h</code>로 메모리를 확인하고 로컬에 설치된 더 작은 모델을 선택하거나 요청 미리 보기까지 진행하세요.</td></tr>
+</tbody></table>
+<h3>마무리 과제</h3>
+<ol><li>6시간과 7.5시간의 예측값을 기록하고 MAE가 같은 이유를 설명하세요.</li><li>평가 데이터를 학습에도 사용하면 무엇을 확인하기 어려워지는지 한 문장으로 쓰세요.</li><li>선택 과정을 진행했다면 검산 결과나 오탐 사례 한 건을 설명하세요.</li></ol>
+<details><summary>예시 답안 확인하기</summary><p>6시간은 70점이고 7.5시간은 77.5점이다. 한 사람의 입력만 바꿨으므로 학습한 식과 평가 사례 5건은 같다. 평가 데이터까지 학습에 쓰면 처음 보는 데이터에서의 성능을 독립적으로 확인하기 어렵다. 분류 예제에서는 본인으로 확인된 계정이 6회 로그인에 실패해 검토 대상으로 분류됐다.</p></details>
+<p class="quiet" style="margin-top:15px">체크 표시는 현재 페이지에서만 유지됩니다. 실습을 마치면 터미널에서 <code>deactivate</code>로 가상환경을 빠져나오세요.</p>
+</section>
+<div class="refs"><p><b>공식 문서와 참고 자료</b></p><p>
+<a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/installing_and_using_dynamic_programming_languages/assembly_installing-and-using-python_installing-and-using-dynamic-programming-languages">RHEL 9 Python 설치</a>
+<a href="https://docs.python.org/3.12/library/venv.html">가상환경</a>
+<a href="https://docs.python.org/3.12/library/statistics.html#statistics.linear_regression">Python 선형회귀</a>
+<a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html">LinearRegression</a>
+<a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html">MAE</a>
+<a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">데이터 누수</a>
+<a href="https://docs.ollama.com/api/chat">Ollama Chat API</a>
+<a href="https://ollama.com/library/llama3.2:3b">Llama 3.2 3B</a></p>
+<p>직접 실행한 결과는 Python 3.12 기반 Linux 환경에서 확인했습니다. RHEL 패키지 설치와 Ollama 실제 모델 추론은 각 실습 장비에서 확인할 항목입니다.</p>
+</div></main>
+<footer class="foot"><div class="w bar"><b>Python + AI 기초 실습</b><a style="margin-left:auto" href="#top">처음으로 ↑</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const test=[[2, 53], [4, 58], [6, 75], [8, 79], [9, 81]];
+function update(){
+  const hours=Number($('hours').value);
+  const lin=$('reg').getAttribute('aria-pressed')==='true';
+  const fn=x=>lin?5*x+40:67.5;
+  const x=h=>42+(h-1)*47,y=s=>205-(s-40)*3.1;
+  const score=fn(hours), match=test.find(r=>r[0]===hours);
+  $('val').textContent=hours;
+  $('pred').textContent=score.toFixed(1);
+  $('formula').textContent=lin?'y = 5x + 40':'y = 67.5';
+  $('mae').textContent=(test.reduce((a,[h,s])=>a+Math.abs(s-fn(h)),0)/test.length).toFixed(2);
+  $('hours').setAttribute('aria-valuetext',hours+'시간');
+  $('line').setAttribute('y1',y(fn(1)));$('line').setAttribute('y2',y(fn(10)));
+  $('marker').setAttribute('cx',x(hours));$('marker').setAttribute('cy',y(score));
+  $('guide').setAttribute('x1',x(hours));$('guide').setAttribute('x2',x(hours));$('guide').setAttribute('y1',y(score));
+  $('plot').setAttribute('aria-label','학습 데이터 20개와 평가 데이터 5개, '+hours+'시간 예측 '+score+'점');
+  $('caption').textContent=match?hours+'시간 공부한 평가 사례의 실제 점수는 '+match[1]+'점입니다. 예측한 '+score+'점과 '+Math.abs(match[1]-score)+'점 차이가 납니다.':hours+'시간에 해당하는 평가 사례는 없습니다. 예상 점수는 '+score+'점이고 이 입력의 실제 오차는 알 수 없습니다.';
+}
+$('hours').addEventListener('input',update);
+for(const id of ['reg','avg']) $(id).onclick=()=>{for(const which of ['reg','avg'])$(which).setAttribute('aria-pressed',id===which);update()};
+update();
+for(const el of document.querySelectorAll('.quiz')){
+  const buttons=el.querySelectorAll('button');
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+    el.querySelector('.reply').textContent=(i===Number(el.dataset.correct)?'정답입니다. ':'다시 확인해 보세요. ')+el.dataset.why;
+  });
+}
+for(const btn of document.querySelectorAll('.copy')){
+  btn.onclick=async()=>{
+    const code=btn.closest('.block').querySelector('code');
+    try{await navigator.clipboard.writeText(code.textContent);btn.textContent='복사 완료'}
+    catch{const r=document.createRange();r.selectNodeContents(code);const s=window.getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch{}btn.textContent=ok?'복사 완료':'Ctrl+C로 복사'}
+    setTimeout(()=>btn.textContent='복사',1900)
+  }
+}
+const links=[...document.querySelectorAll('nav a')];
+function nav(){
+  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<135).pop()||links[0];
+  for(const a of links)a.classList.toggle('current',current===a);
+}
+window.addEventListener('scroll',nav,{passive:true});nav();
+</script>
+</body></html>

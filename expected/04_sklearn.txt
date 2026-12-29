@@ -1,0 +1,5 @@
+학습 X (20, 1)  |  y (20,)
+6시간 예측  |  70.0점
+평균값 기준 MAE  |  11.30점
+선형회귀 MAE     |  3.00점
+저장  |  output/metrics.json, output/predictions.csv, output/regression.png
